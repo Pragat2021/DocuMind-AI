@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.api.documents import router as documents_router
 
 app = FastAPI(
     title="KnowledgeHub AI",
@@ -20,3 +21,10 @@ def health():
     return {
         "status": "healthy"
     }
+
+
+app.include_router(
+    documents_router,
+    prefix="/documents",
+    tags=["Documents"]
+)

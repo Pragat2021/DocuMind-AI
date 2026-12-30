@@ -18,3 +18,17 @@ data/uploads/*
 # IDE
 .vscode/
 .idea/
+
+# ChromaDB persistent database
+data/chroma_db/
+
+# Uploaded user documents
+data/uploads/
+
+# Logs
+logs/
+*.log
+
+# Environment secrets
+.env.*
+!.env.example

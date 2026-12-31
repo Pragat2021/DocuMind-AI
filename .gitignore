@@ -32,3 +32,4 @@ logs/
 # Environment secrets
 .env.*
 !.env.example
+data/

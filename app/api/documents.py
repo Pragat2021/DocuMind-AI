@@ -295,7 +295,8 @@ def ask_document_question(request: QuestionRequest):
         # Step 3: Generate answer using Gemini
         answer = generate_answer(
             query=request.question,
-            context=context
+            context=context,
+            mode=request.mode
         )
 
         # Step 4: Return answer with sources

@@ -1,10 +1,11 @@
 
 import chromadb
+import os
 from pathlib import Path
 
 
 # Persistent database directory
-DB_DIR = Path("data/chroma_db")
+DB_DIR = Path(os.getenv("CHROMA_DB_DIR", "data/chroma_db"))
 DB_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import os
 
 from fastapi import APIRouter, UploadFile, File, HTTPException
 
@@ -20,7 +21,7 @@ from app.models.schemas import SearchRequest, QuestionRequest
 
 router = APIRouter()
 
-UPLOAD_DIR = Path("data/uploads")
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "data/uploads"))
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -7,7 +7,7 @@ from app.api.auth import router as auth_router
 
 
 app = FastAPI(
-    title="KnowledgeHub AI",
+    title="DocuMind AI",
     description="Hybrid RAG Document Intelligence API",
     version="0.2.0"
 )
@@ -20,7 +20,7 @@ Base.metadata.create_all(bind=engine)
 @app.get("/")
 def home():
     return {
-        "project": "KnowledgeHub AI",
+        "project": "DocuMind AI",
         "message": "Hybrid RAG API is running"
     }
 

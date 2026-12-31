@@ -67,6 +67,87 @@ Start the frontend in another terminal:
 streamlit run frontend.py
 ```
 
+
+## Run DocuMind AI Locally
+
+### Prerequisites
+- Python 3.14+
+- Ubuntu / WSL
+- Project virtual environment (`.venv`)
+- `.env` file with the required API keys and configuration
+
+### 1. Navigate to the project directory
+
+```bash
+cd /mnt/e/AI-Projects/KnowledgeHub-AI
+```
+
+### 2. Activate the virtual environment
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Start DocuMind AI
+
+```bash
+./run.sh
+```
+
+The launcher automatically:
+- Checks whether the FastAPI backend is running.
+- Starts the backend if it is not running.
+- Checks whether the Streamlit frontend is running.
+- Starts the frontend if it is not running.
+- Avoids starting duplicate services.
+- Reports startup errors and provides log locations.
+
+### 4. Access the application
+
+| Service | URL |
+|---|---|
+| DocuMind AI Frontend | http://localhost:8501 |
+| FastAPI Backend | http://127.0.0.1:8000 |
+| API Documentation | http://127.0.0.1:8000/docs |
+| Backend Health | http://127.0.0.1:8000/health |
+
+### 5. View application logs
+
+Backend logs:
+
+```bash
+tail -f /tmp/documind-ai-logs/backend.log
+```
+
+Frontend logs:
+
+```bash
+tail -f /tmp/documind-ai-logs/frontend.log
+```
+
+### 6. Manual startup (alternative)
+
+If you prefer starting services manually:
+
+**Terminal 1 — Backend**
+
+```bash
+cd /mnt/e/AI-Projects/KnowledgeHub-AI
+source .venv/bin/activate
+python -m uvicorn app.main:app --reload --reload-dir app
+```
+
+**Terminal 2 — Frontend**
+
+```bash
+cd /mnt/e/AI-Projects/KnowledgeHub-AI
+source .venv/bin/activate
+streamlit run frontend.py
+```
+
+**Recommended:** Use `./run.sh` for normal startup.
+
+
 Open:
 - Frontend: http://localhost:8501
 - API: http://127.0.0.1:8000

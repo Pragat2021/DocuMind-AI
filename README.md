@@ -89,3 +89,8 @@ To demonstrate practical implementation of Hybrid RAG, intelligent information r
 GitHub: https://github.com/Pragat2021
 
 **Status:** Active Development
+
+
+<img width="1803" height="980" alt="image" src="https://github.com/user-attachments/assets/bdfa4b74-82c3-44df-8e50-732f817920be" />
+
+<img width="1798" height="976" alt="image" src="https://github.com/user-attachments/assets/a35c9492-dac1-4579-a362-87e8391e563a" />
